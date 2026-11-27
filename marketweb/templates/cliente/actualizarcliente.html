@@ -1,0 +1,133 @@
+{% load static %}
+{% include 'inc/header.html' %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-primary text-white p-3">
+                    <h4 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bi bi-pencil-square"></i> Editar Cliente
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{% url 'actualizarcliente' cliente.0 %}" method="POST" id="formularioCliente">
+                        {% csrf_token %}
+
+                        <!-- Nombre Completo -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Nombres:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" id="nombre" name="nombre" value="{{ cliente.3 }}" placeholder="Nombres" class="form-control" oninput="this.value = this.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '')" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Apellidos:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                    <input type="text" id="apellido" name="apellido" value="{{ cliente.4 }}" placeholder="Apellidos" class="form-control" oninput="this.value = this.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, '')" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Documento de Identidad -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Tipo de Documento:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-card-heading"></i></span>
+                                    <select id="tipoIdentificacion" name="tipoIdentificacion" class="form-select" required>
+                                        <option value="CC" {% if cliente.2 == 'CC' or cliente.2 == 'Cédula de Ciudadanía' %}selected{% endif %}>Cédula de Ciudadanía (CC)</option>
+                                        <option value="TI" {% if cliente.2 == 'TI' or cliente.2 == 'Tarjeta de Identidad' %}selected{% endif %}>Tarjeta de Identidad (TI)</option>
+                                        <option value="RC" {% if cliente.2 == 'RC' or cliente.2 == 'Registro Civil' %}selected{% endif %}>Registro Civil (RC)</option>
+                                        <option value="CE" {% if cliente.2 == 'CE' or cliente.2 == 'Cédula de Extranjería' %}selected{% endif %}>Cédula de Extranjería (CE)</option>
+                                        <option value="PAS" {% if cliente.2 == 'PAS' or cliente.2 == 'Pasaporte' %}selected{% endif %}>Pasaporte (PAS)</option>
+                                        <option value="PEP" {% if cliente.2 == 'PEP' or cliente.2 == 'Permiso Especial de Permanencia' %}selected{% endif %}>PEP</option>
+                                        <option value="PPT" {% if cliente.2 == 'PPT' or cliente.2 == 'Permiso por Protección Temporal' %}selected{% endif %}>PPT</option>
+                                        <option value="NIT" {% if cliente.2 == 'NIT' %}selected{% endif %}>NIT</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!-- Número de Identificación -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Número de Identificación:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                                    <input type="text" 
+                                        id="identificacion" 
+                                        name="identificacion" 
+                                        value="{{ cliente.1 }}" 
+                                        placeholder="Número de identificación" 
+                                        class="form-control" 
+                                        maxlength="10" 
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, '');" 
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dirección y Celular -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="direccion" class="form-label fw-bold">Dirección:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                    <input type="text" id="direccion" name="direccion" value="{{ cliente.5 }}" placeholder="Ej: Calle 15 #12A" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="celular" class="form-label fw-bold">Celular:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                    <input type="tel" 
+                                        id="celular" 
+                                        name="celular" 
+                                        value="{{ cliente.6 }}" 
+                                        placeholder="# Celular" 
+                                        class="form-control" 
+                                        maxlength="10" 
+                                        oninput="this.value = this.value.replace(/[^0-9]/g, '');" 
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Correo Electrónico y Estado -->
+                        <div class="row mb-4">  
+                            <div class="col-md-6">
+                                <label for="correo" class="form-label fw-bold">Correo Electrónico:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" id="correo" name="correo" value="{{ cliente.7 }}" placeholder="correo@ejemplo.com" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="estado" class="form-label fw-bold">Estado del Cliente:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-toggle-on"></i></span>
+                                    <select class="form-select" id="estado" name="estado" required>
+                                        <option value="1" {% if cliente.8 == 1 or cliente.8 == '1' or cliente.8 == True %}selected{% endif %}>Activo</option>
+                                        <option value="0" {% if cliente.8 == 0 or cliente.8 == '0' or cliente.8 == False %}selected{% endif %}>Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                            <a href="{% url 'listarcliente' %}" class="btn btn-outline-secondary px-4">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-5 d-flex align-items-center gap-2">
+                                <i class="bi bi-save"></i> Guardar Cambios
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'inc/footer.html' %}

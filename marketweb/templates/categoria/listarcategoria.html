@@ -1,0 +1,153 @@
+{% load static %}
+{% include 'inc/header.html' %}
+
+<div class="container my-5">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>{{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card border-0 shadow-sm rounded-3">
+        <!-- Header con Buscador y Botón Nuevo -->
+        <div class="card-header bg-white p-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h4 class="mb-0 fw-bold text-warning d-flex align-items-center gap-2">
+                <i class="bi bi-tags-fill"></i> Listado de Categorías
+            </h4>
+
+            <div class="d-flex align-items-center gap-2">
+                <!-- Formulario de Búsqueda -->
+                <form method="GET" action="{% url 'listarcategoria' %}" id="formBuscador" class="d-flex gap-1">
+                    <div class="input-group input-group-sm">
+                        <input type="text" id="inputBuscar" name="q" value="{{ busqueda }}" class="form-control" placeholder="Buscar categoría..." aria-label="Buscar" autocomplete="off">
+                        <button class="btn btn-outline-warning text-dark" type="submit" title="Buscar">
+                            <i class="bi bi-search"></i>
+                        </button>
+                        {% if busqueda %}
+                            <a href="{% url 'listarcategoria' %}" class="btn btn-outline-secondary" title="Limpiar búsqueda">
+                                <i class="bi bi-x-lg"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </form>
+
+                <a href="{% url 'registrarcategoria' %}" class="btn btn-warning btn-sm text-white text-nowrap d-flex align-items-center gap-1">
+                    <i class="bi bi-plus-lg"></i> Nueva Categoría
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-warning">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in page_obj %}
+                            <tr>
+                                <td>{{ c.id }}</td>
+                                <td><span class="badge bg-light text-dark border">{{ c.nombre }}</span></td>
+                                <td>{{ c.descripcion }}</td>
+                                <td>
+                                    {% if c.estado %}
+                                        <span class="badge bg-success">Activo</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Inactivo</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <!-- Botón Editar -->
+                                        <a href="{% url 'actualizarcategoria' c.id %}" class="btn btn-outline-warning" title="Editar Categoría">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        <!-- Botón Eliminar -->
+                                        <button type="button" 
+                                                class="btn btn-outline-danger btn-eliminar" 
+                                                data-id="{{ c.id }}" 
+                                                data-nombre="{{ c.nombre }}" 
+                                                title="Eliminar Categoría">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+
+                                    <form id="form-eliminar-{{ c.id }}" action="{% url 'eliminarcategoria' c.id %}" method="POST" style="display: none;">
+                                        {% csrf_token %}
+                                    </form>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                    {% if busqueda %}
+                                        No se encontraron categorías que coincidan con "{{ busqueda }}".
+                                    {% else %}
+                                        No hay categorías registradas en el sistema.
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Paginación -->
+        {% if page_obj.has_other_pages %}
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center py-3">
+            <small class="text-muted">
+                Mostrando página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+            </small>
+            <nav aria-label="Navegación de páginas">
+                <ul class="pagination pagination-sm mb-0">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link text-warning" href="?page=1{% if busqueda %}&q={{ busqueda }}{% endif %}">&laquo; Primero</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link text-warning" href="?page={{ page_obj.previous_page_number }}{% if busqueda %}&q={{ busqueda }}{% endif %}">Anterior</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">&laquo; Primero</span></li>
+                        <li class="page-item disabled"><span class="page-link">Anterior</span></li>
+                    {% endif %}
+
+                    <li class="page-item active">
+                        <span class="page-link bg-warning border-warning text-white">{{ page_obj.number }}</span>
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link text-warning" href="?page={{ page_obj.next_page_number }}{% if busqueda %}&q={{ busqueda }}{% endif %}">Siguiente</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link text-warning" href="?page={{ page_obj.paginator.num_pages }}{% if busqueda %}&q={{ busqueda }}{% endif %}">Último &raquo;</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled"><span class="page-link">Siguiente</span></li>
+                        <li class="page-item disabled"><span class="page-link">Último &raquo;</span></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<script src="{% static 'js/buscador.js' %}"></script>
+<script src="{% static 'js/eliminar.js' %}"></script>
+{% include 'inc/footer.html' %}

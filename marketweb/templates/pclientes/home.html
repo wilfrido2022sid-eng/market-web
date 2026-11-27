@@ -1,0 +1,85 @@
+{% load static %}
+{% include 'inc/header_cliente.html' %}
+
+<main class="store-home">
+    <section class="store-hero">
+        <div class="container py-5">
+            <div class="row align-items-center g-5 py-lg-5">
+                <div class="col-lg-7">
+                    <span class="home-eyebrow"><i class="bi bi-stars me-2"></i>TECNOLOGÍA PARA TU DÍA A DÍA</span>
+                    <h1 class="display-3 fw-bold mt-3 mb-4">Tu próximo celular<br><span>está aquí.</span></h1>
+                    <p class="lead text-secondary mb-4">Explora equipos de tus marcas favoritas, compara opciones y encuentra el que va contigo.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'catalogo_cliente' %}" class="btn btn-primary btn-lg rounded-pill px-4">Explorar catálogo <i class="bi bi-arrow-right ms-2"></i></a>
+                        <a href="#categorias" class="btn btn-outline-dark btn-lg rounded-pill px-4">Ver categorías</a>
+                    </div>
+                    <div class="home-trust mt-4"><i class="bi bi-check-circle-fill text-success me-2"></i>Compra fácil y segura <span class="mx-2">·</span> Atención cercana</div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-device-card">
+                        <div class="hero-device-orbit"></div>
+                        <i class="bi bi-phone hero-phone-icon" aria-hidden="true"></i>
+                        <div class="hero-device-caption"><span class="badge rounded-pill text-bg-light">Tecnología que conecta</span><p class="mb-0 mt-2 fw-semibold">Encuentra tu siguiente favorito</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container home-benefits py-4" aria-label="Beneficios">
+        <div class="row g-3">
+            <div class="col-md-4"><div class="benefit-item"><span class="benefit-icon"><i class="bi bi-phone"></i></span><div><strong>Marcas reconocidas</strong><small>Variedad para elegir</small></div></div></div>
+            <div class="col-md-4"><div class="benefit-item"><span class="benefit-icon"><i class="bi bi-bag-check"></i></span><div><strong>Compra sencilla</strong><small>Tu pedido en pocos pasos</small></div></div></div>
+            <div class="col-md-4"><div class="benefit-item"><span class="benefit-icon"><i class="bi bi-headset"></i></span><div><strong>Atención cercana</strong><small>Estamos para ayudarte</small></div></div></div>
+        </div>
+    </section>
+
+    <section class="container py-5" id="categorias">
+        <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+            <div><span class="home-section-kicker">ENCUENTRA LO QUE BUSCAS</span><h2 class="fw-bold mt-2 mb-0">Explora por categoría</h2></div>
+            <a href="{% url 'catalogo_cliente' %}" class="home-text-link">Ver todo <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-3">
+            {% for categoria in categorias %}
+                <div class="col-6 col-md-4 col-lg-3"><a class="category-tile" href="{% url 'catalogo_cliente' %}?categoria={{ categoria.id }}"><span class="category-icon"><i class="bi bi-grid-1x2"></i></span><span class="fw-semibold">{{ categoria.nombre }}</span><i class="bi bi-arrow-up-right ms-auto text-muted"></i></a></div>
+            {% empty %}
+                <div class="col-12"><p class="text-muted mb-0">Pronto encontrarás nuevas categorías.</p></div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="home-featured py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end gap-3 mb-4">
+                <div><span class="home-section-kicker">SELECCIÓN DE LA TIENDA</span><h2 class="fw-bold mt-2 mb-0">Descubre algunos equipos</h2></div>
+                <a href="{% url 'catalogo_cliente' %}" class="home-text-link">Ir al catálogo <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                {% for prod in productos %}
+                    <div class="col"><article class="card home-product-card h-100 border-0 rounded-4 overflow-hidden">
+                        <a href="{% url 'catalogo_cliente' %}" class="home-product-image">
+                            {% if prod.imagen %}<img src="{% static 'img/' %}{{ prod.imagen }}" alt="{{ prod.nombre }}" loading="lazy">{% else %}<i class="bi bi-phone text-secondary fs-1"></i>{% endif %}
+                        </a>
+                        <div class="card-body d-flex flex-column">
+                            <small class="text-uppercase text-muted fw-semibold">{{ prod.categoria.nombre }}</small>
+                            <h3 class="h6 fw-bold mt-2">{{ prod.nombre }}</h3>
+                            <div class="text-primary fw-bold fs-5 mt-auto">${{ prod.precio_formateado }}</div>
+                            <a href="{% url 'catalogo_cliente' %}" class="btn btn-outline-primary rounded-pill mt-3">Ver producto</a>
+                        </div>
+                    </article></div>
+                {% empty %}
+                    <div class="col-12"><div class="alert alert-light border rounded-4">Estamos preparando productos para mostrarte. Vuelve pronto.</div></div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="home-cta rounded-4 p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+            <div><span class="home-section-kicker">¿LISTO PARA ELEGIR?</span><h2 class="fw-bold mt-2 mb-2">Encuentra el equipo ideal para ti</h2><p class="text-secondary mb-0">Revisa el catálogo y descubre todas las opciones disponibles.</p></div>
+            <a href="{% url 'catalogo_cliente' %}" class="btn btn-dark btn-lg rounded-pill px-4 flex-shrink-0">Ver catálogo <i class="bi bi-arrow-right ms-2"></i></a>
+        </div>
+    </section>
+</main>
+
+{% include 'inc/footer.html' %}

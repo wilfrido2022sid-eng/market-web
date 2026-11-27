@@ -1,0 +1,150 @@
+/* Botón Editar Soft */
+.btn-action-edit {
+    color: #0d6efd;
+    background-color: #e7f1ff;
+    border: 1px solid #b6d4fe;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+.btn-action-edit:hover {
+    color: #ffffff;
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(13, 110, 253, 0.2);
+}
+
+/* Botón Desactivar/Eliminar Soft */
+.btn-action-delete {
+    color: #dc3545;
+    background-color: #ffebe9;
+    border: 1px solid #f8b4b4;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+.btn-action-delete:hover {
+    color: #ffffff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(220, 53, 69, 0.2);
+}
+
+/* Layout Estilo Checkout */
+.checkout-wrapper {
+    background-color: #fcfbf9;
+    min-height: 85vh;
+}
+
+.checkout-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.checkout-sidebar {
+    background-color: #f8f6f2;
+    border-radius: 12px;
+    border: 1px solid #e9e5de;
+}
+
+/* Campos de entrada personalizados */
+.checkout-input {
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.checkout-input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+/* Interacción Tarjetas de Método de Pago */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.payment-card {
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Estados de Error Visual */
+.form-group-checkout {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.form-group-checkout.has-error .checkout-input,
+.form-group-checkout.has-error .form-select {
+    border: 2px solid #dc3545 !important;
+    background-color: #fff8f8;
+}
+
+.checkout-error-text {
+    display: none;
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.form-group-checkout.has-error .checkout-error-text {
+    display: block;
+}
+
+/* Badge para cantidad de productos */
+.product-badge-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.product-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Portada de la tienda */
+.store-home { color: #172033; }
+.store-hero { overflow: hidden; background: radial-gradient(circle at 82% 45%, #dce8ff 0, #eef3ff 24%, #f8f9fc 58%, #fff 100%); }
+.home-eyebrow, .home-section-kicker { color: #586b91; font-size: .75rem; font-weight: 800; letter-spacing: .13em; }
+.store-hero h1 { letter-spacing: -.055em; line-height: 1.04; }
+.store-hero h1 span { color: #0d6efd; }
+.home-trust { color: #586174; font-size: .9rem; }
+.hero-device-card { min-height: 340px; position: relative; overflow: hidden; border-radius: 2rem; background: linear-gradient(145deg, #0c1b3a, #174b9b 62%, #2879e5); box-shadow: 0 24px 55px rgba(27, 69, 140, .22); display: flex; align-items: center; justify-content: center; }
+.hero-device-orbit { position: absolute; width: 290px; height: 290px; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; box-shadow: 0 0 0 34px rgba(255,255,255,.06), 0 0 0 70px rgba(255,255,255,.04); }
+.hero-phone-icon { position: relative; z-index: 1; color: #fff; font-size: 12rem; line-height: 1; transform: rotate(-10deg); filter: drop-shadow(15px 20px 14px rgba(0,0,0,.25)); }
+.hero-device-caption { position: absolute; z-index: 2; left: 1.25rem; bottom: 1.25rem; color: #fff; }
+.home-benefits { margin-top: -1px; }
+.benefit-item { height: 100%; display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border: 1px solid #e9edf4; border-radius: 1rem; background: #fff; }
+.benefit-item strong, .benefit-item small { display: block; }
+.benefit-item small { color: #778196; margin-top: .15rem; }
+.benefit-icon, .category-icon { width: 2.8rem; height: 2.8rem; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; border-radius: .9rem; color: #0d6efd; background: #edf3ff; font-size: 1.25rem; }
+.home-text-link { color: #0d6efd; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.home-text-link:hover { color: #084298; }
+.category-tile { min-height: 86px; height: 100%; display: flex; align-items: center; gap: .75rem; padding: 1rem; border: 1px solid #e9edf4; border-radius: 1rem; background: #fff; color: #172033; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.category-tile:hover { transform: translateY(-3px); border-color: #c8d9ff; box-shadow: 0 10px 25px rgba(31, 68, 130, .08); color: #0d6efd; }
+.home-featured { background: #f6f8fc; }
+.home-product-card { box-shadow: 0 5px 20px rgba(22, 42, 77, .06); transition: transform .18s ease, box-shadow .18s ease; }
+.home-product-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(22, 42, 77, .11); }
+.home-product-image { height: 205px; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: #fff; text-decoration: none; }
+.home-product-image img { width: 100%; height: 100%; object-fit: contain; }
+.home-cta { background: linear-gradient(110deg, #eaf1ff, #f5f7fc); border: 1px solid #e0e8f7; }
+@media (max-width: 767.98px) {
+    .store-hero h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
+    .hero-device-card { min-height: 260px; }
+    .hero-phone-icon { font-size: 9rem; }
+    .hero-device-orbit { width: 220px; height: 220px; }
+}

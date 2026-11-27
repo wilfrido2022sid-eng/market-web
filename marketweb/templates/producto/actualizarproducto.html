@@ -1,0 +1,131 @@
+{% load static %}
+{% include 'inc/header.html' %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-3">
+                <!-- Header en Cyan (Info) -->
+                <div class="card-header bg-info text-white p-3">
+                    <h4 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bi bi-pencil-square"></i> Editar Producto
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{% url 'actualizarproducto' producto.id %}" method="POST" enctype="multipart/form-data" id="formularioProducto">
+                        {% csrf_token %}
+
+                        <!-- Código y Nombre -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="codigo" class="form-label fw-bold">Código:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-barcode"></i></span>
+                                    <input type="text" id="codigo" name="codigo" value="{{ producto.codigo }}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <label for="nombre" class="form-label fw-bold">Nombre del Producto:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                                    <input type="text" id="nombre" name="nombre" value="{{ producto.nombre }}" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Costo, Precio e IVA -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="costo" class="form-label fw-bold">Costo:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" step="0.01" id="costo" name="costo" value="{{ producto.costo }}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="precio" class="form-label fw-bold">Precio de Venta:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" step="0.01" id="precio" name="precio" value="{{ producto.precio }}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="iva" class="form-label fw-bold">IVA (%):</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-percent"></i></span>
+                                    <input type="number" step="0.01" id="iva" name="iva" value="{{ producto.iva|default:'' }}" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stock, Stock Mínimo y Categoría -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="stock" class="form-label fw-bold">Stock Actual:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-boxes"></i></span>
+                                    <input type="number" id="stock" name="stock" value="{{ producto.stock }}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="minstock" class="form-label fw-bold">Stock Mínimo:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-exclamation-triangle"></i></span>
+                                    <input type="number" id="minstock" name="minstock" value="{{ producto.minstock }}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="categoria" class="form-label fw-bold">Categoría:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-list-nested"></i></span>
+                                    <select id="categoria" name="categoria" class="form-select" required>
+                                        {% for cat in categorias %}
+                                            <option value="{{ cat.id }}" {% if producto.categoria.id == cat.id %}selected{% endif %}>
+                                                {{ cat.nombre }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estado e Imagen -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="estado" class="form-label fw-bold">Estado:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-toggle-on"></i></span>
+                                    <select id="estado" name="estado" class="form-select" required>
+                                        <option value="1" {% if producto.estado %}selected{% endif %}>Activo</option>
+                                        <option value="0" {% if not producto.estado %}selected{% endif %}>Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="imagen" class="form-label fw-bold">Cambiar Imagen (Opcional):</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-image"></i></span>
+                                    <input type="file" id="imagen" name="imagen" class="form-control" accept="image/*">
+                                </div>
+                                {% if producto.imagen %}
+                                    <small class="text-muted d-block mt-1">Imagen actual: {{ producto.imagen }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                            <a href="{% url 'listarproducto' %}" class="btn btn-outline-secondary px-4">Cancelar</a>
+                            <button type="submit" class="btn btn-info text-white px-5 d-flex align-items-center gap-2">
+                                <i class="bi bi-save"></i> Guardar Cambios
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'inc/footer.html' %}

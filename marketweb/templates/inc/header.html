@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketWeb - Panel Admin</title>
+    
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm border-bottom border-primary border-3">
+        <div class="container-fluid px-4">
+            
+            <a class="navbar-brand fw-bold text-primary fs-4 d-flex align-items-center gap-2" href="{% url 'home' %}">
+                <i class="bi bi-shield-lock-fill fs-3"></i>
+                <span>Market<span class="text-white">Admin</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarAdminContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarAdminContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active fw-bold{% endif %} d-flex align-items-center gap-1" href="{% url 'home' %}">
+                            <i class="bi bi-speedometer2"></i> Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'cliente' in request.resolver_match.url_name %}active fw-bold{% endif %} d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-people"></i> Clientes
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow">
+                            <li><a class="dropdown-item" href="{% url 'registrarcliente' %}"><i class="bi bi-person-plus"></i> Registro</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listarcliente' %}"><i class="bi bi-list-task"></i> Listado</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'proveedor' in request.resolver_match.url_name %}active fw-bold{% endif %} d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-truck"></i> Proveedores
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow">
+                            <li><a class="dropdown-item" href="{% url 'registrarproveedor' %}"><i class="bi bi-plus-circle"></i> Registro</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listarproveedor' %}"><i class="bi bi-list-task"></i> Listado</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'categoria' in request.resolver_match.url_name %}active fw-bold{% endif %} d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-tags"></i> Categorías
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow">
+                            <li><a class="dropdown-item" href="{% url 'registrarcategoria' %}"><i class="bi bi-plus-circle"></i> Registro</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listarcategoria' %}"><i class="bi bi-list-task"></i> Listado</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'producto' in request.resolver_match.url_name %}active fw-bold{% endif %} d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-box-seam"></i> Productos
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow">
+                            <li><a class="dropdown-item" href="{% url 'registrarproducto' %}"><i class="bi bi-plus-circle"></i> Registro</a></li>
+                            <li><a class="dropdown-item" href="{% url 'listarproducto' %}"><i class="bi bi-list-task"></i> Listado</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <a href="{% url 'catalogo_cliente' %}" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                    <i class="bi bi-shop"></i> Ver Tienda
+                </a>
+            </div>
+        </div>
+    </nav>

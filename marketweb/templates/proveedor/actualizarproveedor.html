@@ -1,0 +1,129 @@
+{% load static %}
+{% include 'inc/header.html' %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-3">
+                <!-- Header en Azul (Primary) -->
+                <div class="card-header bg-primary text-white p-3">
+                    <h4 class="mb-0 fw-bold d-flex align-items-center gap-2">
+                        <i class="bi bi-pencil-square"></i> Editar Proveedor
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form action="{% url 'actualizarproveedor' proveedor.id %}" method="POST" id="formularioProveedor">
+                        {% csrf_token %}
+
+                        <!-- Nombre -->
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label fw-bold">Nombre / Empresa:</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-building"></i></span>
+                                <input type="text" 
+                                    id="nombre" 
+                                    name="nombre" 
+                                    value="{{ proveedor.nombre }}"
+                                    autocomplete="off"
+                                    class="form-control" 
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- Tipo de Identificación e Identificación / NIT -->
+                        <div class="row mb-3">
+                            <div class="col-md-5">
+                                <label for="tipoIdentificacion" class="form-label fw-bold">Tipo de Identificación:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                                    <select id="tipoIdentificacion" name="tipoIdentificacion" class="form-select" required>
+                                        <option value="CC" {% if proveedor.tipo == 'CC' %}selected{% endif %}>Cédula de Ciudadanía (CC)</option>
+                                        <option value="CE" {% if proveedor.tipo == 'CE' %}selected{% endif %}>Cédula de Extranjería (CE)</option>
+                                        <option value="PAS" {% if proveedor.tipo == 'PAS' %}selected{% endif %}>Pasaporte (PAS)</option>
+                                        <option value="NIT" {% if proveedor.tipo == 'NIT' %}selected{% endif %}>Número de Identificación Tributaria (NIT)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <label for="identificacion" class="form-label fw-bold">Número de Identificación:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-card-heading"></i></span>
+                                    <input type="text" 
+                                        id="identificacion" 
+                                        name="identificacion" 
+                                        value="{{ proveedor.identificacion }}" 
+                                        class="form-control" 
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dirección y Teléfono -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="direccion" class="form-label fw-bold">Dirección:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                    <input type="text" 
+                                        id="direccion" 
+                                        name="direccion" 
+                                        value="{{ proveedor.direccion }}" 
+                                        autocomplete="off"
+                                        class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="telefono" class="form-label fw-bold">Teléfono:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                    <input type="tel" 
+                                        id="telefono" 
+                                        name="telefono" 
+                                        value="{{ proveedor.telefono }}" 
+                                        class="form-control" 
+                                        maxlength="10" 
+                                        pattern="[0-9]{10}" 
+                                        title="Debe ingresar exactamente 10 números" 
+                                        autocomplete="off"
+                                        required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Correo Electrónico y Estado -->
+                        <div class="row mb-4">  
+                            <div class="col-md-6">
+                                <label for="email" class="form-label fw-bold">Correo Electrónico:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" id="email" name="email" value="{{ proveedor.email }}" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="estado" class="form-label fw-bold">Estado del Proveedor:</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-toggle-on"></i></span>
+                                    <select class="form-select" id="estado" name="estado" required>
+                                        <option value="1" {% if proveedor.estado %}selected{% endif %}>Activo</option>
+                                        <option value="0" {% if not proveedor.estado %}selected{% endif %}>Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                            <a href="{% url 'listarproveedor' %}" class="btn btn-outline-secondary px-4">Cancelar</a>
+                            <button type="submit" class="btn btn-primary px-5 d-flex align-items-center gap-2">
+                                <i class="bi bi-save"></i> Guardar Cambios
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'inc/footer.html' %}

@@ -1,0 +1,140 @@
+{% load static %}
+{% include 'inc/header.html' %}
+
+<div class="container my-5">
+    <div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-bold text-primary d-flex align-items-center gap-3">
+                <i class="bi bi-speedometer2"></i> Bienvenido a MarketWeb
+            </h1>
+            <p class="col-md-8 fs-5 text-muted">
+                Sistema centralizado para la gestión de clientes, proveedores, inventarios y ventas.
+            </p>
+            <hr class="my-4">
+            <div class="d-flex flex-wrap gap-3">
+                <!-- Clientes -->
+                <a href="{% url 'registrarcliente' %}" class="btn btn-secondary btn-lg d-flex align-items-center gap-2">
+                    <i class="bi bi-person-plus-fill"></i> Registrar Cliente
+                </a>
+                <a href="{% url 'listarcliente' %}" class="btn btn-outline-secondary btn-lg d-flex align-items-center gap-2">
+                    <i class="bi bi-people-fill"></i> Ver Clientes
+                </a>
+
+                <!-- Proveedores -->
+                <a href="{% url 'registrarproveedor' %}" class="btn btn-primary btn-lg d-flex align-items-center gap-2">
+                    <i class="bi bi-truck"></i> Registrar Proveedor
+                </a>
+                <a href="{% url 'listarproveedor' %}" class="btn btn-outline-primary btn-lg d-flex align-items-center gap-2">
+                    <i class="bi bi-list-task"></i> Ver Proveedores
+                </a>
+
+                <!-- Categorías -->
+                <a href="{% url 'registrarcategoria' %}" class="btn btn-warning btn-lg text-white d-flex align-items-center gap-2">
+                    <i class="bi bi-tags-fill"></i> Registrar Categoría
+                </a>
+                <a href="{% url 'listarcategoria' %}" class="btn btn-outline-warning btn-lg d-flex align-items-center gap-2">
+                    <i class="bi bi-list-stars"></i> Ver Categorías
+                </a>
+
+                <!-- Productos -->
+                <a href="{% url 'registrarproducto' %}" class="btn btn-info btn-lg text-white d-flex align-items-center gap-2">
+                    <i class="bi bi-box-seam-fill"></i> Registrar Producto
+                </a>
+                <a href="{% url 'listarproducto' %}" class="btn btn-outline-info btn-lg d-flex align-items-center gap-2">
+                    <i class="bi bi-boxes"></i> Ver Productos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarjetas de acceso rápido -->
+    <div class="row g-4">
+
+        <!-- Módulo Clientes -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="text-secondary mb-3">
+                        <i class="bi bi-person-badge fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Clientes</h5>
+                    <p class="card-text text-muted">Administra el registro, consulta y datos de tus clientes.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <a href="{% url 'registrarcliente' %}" class="btn btn-sm btn-secondary d-flex align-items-center gap-1">
+                            <i class="bi bi-person-plus"></i> Registrar
+                        </a>
+                        <a href="{% url 'listarcliente' %}" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
+                            <i class="bi bi-list-ul"></i> Ver Listado
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo Proveedores -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="text-primary mb-3">
+                        <i class="bi bi-truck fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Proveedores</h5>
+                    <p class="card-text text-muted">Gestiona la información de contacto y catálogo de proveedores.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <a href="{% url 'registrarproveedor' %}" class="btn btn-sm btn-primary d-flex align-items-center gap-1">
+                            <i class="bi bi-plus-circle"></i> Registrar
+                        </a>
+                        <a href="{% url 'listarproveedor' %}" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1">
+                            <i class="bi bi-list-ul"></i> Ver Listado
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo Categorías -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="text-warning mb-3">
+                        <i class="bi bi-tags fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Categorías</h5>
+                    <p class="card-text text-muted">Organiza y gestiona las distintas categorías de productos.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <a href="{% url 'registrarcategoria' %}" class="btn btn-sm btn-warning text-white d-flex align-items-center gap-1">
+                            <i class="bi bi-plus-circle"></i> Registrar
+                        </a>
+                        <a href="{% url 'listarcategoria' %}" class="btn btn-sm btn-outline-warning d-flex align-items-center gap-1">
+                            <i class="bi bi-list-ul"></i> Ver Listado
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo Productos -->
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="text-info mb-3">
+                        <i class="bi bi-box-seam fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Productos</h5>
+                    <p class="card-text text-muted">Control de inventario, precios, imágenes y stock de tu catálogo.</p>
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <a href="{% url 'registrarproducto' %}" class="btn btn-sm btn-info text-white d-flex align-items-center gap-1">
+                            <i class="bi bi-plus-circle"></i> Registrar
+                        </a>
+                        <a href="{% url 'listarproducto' %}" class="btn btn-sm btn-outline-info d-flex align-items-center gap-1">
+                            <i class="bi bi-list-ul"></i> Ver Listado
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% include 'inc/footer.html' %}

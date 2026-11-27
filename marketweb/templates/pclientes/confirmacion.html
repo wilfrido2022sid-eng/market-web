@@ -1,0 +1,64 @@
+{% load static %}
+{% include 'inc/header_cliente.html' %}
+
+<div class="container my-5 d-flex justify-content-center">
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5" style="max-width: 650px; width: 100%;">
+        
+        <!-- Icono y Encabezado -->
+        <div class="text-center mb-4">
+            <div class="bg-success-subtle text-success d-inline-flex p-3 rounded-circle mb-3">
+                <i class="bi bi-check-circle-fill fs-1"></i>
+            </div>
+            <h2 class="fw-bold mb-1">¡Pedido Confirmado!</h2>
+            <p class="text-muted">Tu factura ha sido generada e ingresada al sistema con éxito.</p>
+        </div>
+
+        {% if resumen %}
+        <!-- Datos de la Factura -->
+        <div class="bg-light p-4 rounded-4 border mb-4">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <span class="fw-bold text-primary">Factura N° #{{ resumen.factura_id }}</span>
+                <span class="badge bg-success rounded-pill px-3 py-2">Pagado / Procesado</span>
+            </div>
+
+            <div class="row g-2 small text-secondary">
+                <div class="col-6"><strong>Cliente:</strong> {{ resumen.nombre }}</div>
+                <div class="col-6"><strong>Identificación:</strong> {{ resumen.identificacion }}</div>
+                <div class="col-6"><strong>Teléfono:</strong> {{ resumen.celular }}</div>
+                <div class="col-6"><strong>Método de Pago:</strong> {{ resumen.forma_pago }}</div>
+                <div class="col-12"><strong>Dirección de Entrega:</strong> {{ resumen.direccion }}</div>
+            </div>
+        </div>
+
+        <!-- Detalle de Productos Comprados -->
+        <div class="mb-4">
+            <h6 class="fw-bold mb-3">Detalle de Compra</h6>
+            <ul class="list-group list-group-flush rounded-3 border-top border-bottom">
+                {% for item in resumen.carrito.values %}
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2">
+                    <div>
+                        <span class="fw-semibold text-dark">{{ item.nombre }}</span>
+                        <small class="text-muted d-block">Cantidad: {{ item.cantidad }} x ${{ item.precio_formateado }}</small>
+                    </div>
+                    <strong class="text-dark">${{ item.subtotal_formateado }}</strong>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Total -->
+        <div class="d-flex justify-content-between align-items-center p-3 bg-primary text-white rounded-3 mb-4">
+            <span class="fs-5 fw-bold">Total Pagado:</span>
+            <span class="fs-4 fw-bold">${{ resumen.total }}</span>
+        </div>
+        {% endif %}
+
+        <div class="text-center">
+            <a href="{% url 'catalogo_cliente' %}" class="btn btn-outline-primary rounded-pill px-5 py-2 fw-semibold">
+                Volver a la Tienda
+            </a>
+        </div>
+    </div>
+</div>
+
+{% include 'inc/footer.html' %}
